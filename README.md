@@ -2,16 +2,16 @@
 
 A responsive Arabic/English portfolio for photography, video, Lightroom edits and AI artwork.
 
-## Preview locally
-Open `index.html` in a browser. No build step or package installation is required.
+## Live deployment
+The production site runs on Cloudflare Workers. The current Worker source is `cloudflare/worker.js` and uses the existing D1 database and R2 bucket bindings. The admin dashboard is available at `/admin` on the deployed site.
 
-## Publish with GitHub Pages
-1. Open the repository **Settings**.
-2. Select **Pages** from the left sidebar.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`, then Save.
-5. GitHub Pages will publish the site at:
-   `https://prosw-coder.github.io/muhsin-creative-portfolio/`
+The dashboard includes portfolio/video management and announcement management. Announcements are stored in the existing D1 `site_ads` table; no manual database migration is required.
+
+## Source and deployment notes
+- `index.html` is a static preview of the portfolio interface.
+- `cloudflare/worker.js` is the current production Worker source, including the protected admin APIs.
+- Keep Cloudflare secrets in Worker secret bindings; never commit secret values to GitHub.
+- The live production URL is managed by the Cloudflare Worker deployment.
 
 ## Personalize before launch
 - Replace the sample Unsplash images in `index.html` with your own work.
@@ -19,4 +19,4 @@ Open `index.html` in a browser. No build step or package installation is require
 - Change the sample project titles and categories to your real portfolio entries.
 
 ## Important
-This first version is a static portfolio. It includes responsive layouts, Arabic/English switching, category filters and an image lightbox. It does not yet include authenticated owner uploads or persistent video/image storage. Those require a secure storage/backend integration; never put secret keys in frontend files.
+The production Worker includes authenticated administration, persistent D1 metadata, R2 media storage, portfolio and video management, and scheduled announcement publishing. Do not publish private original media or secret values in the public frontend.
